@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://resultadosfantasy5florida.com/sitemap.xml
+Sitemap: https://resultadosfantasy5florida.com/sitemap-reciente.xml

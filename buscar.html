@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buscar tus números en el historial | Fantasy 5 Florida</title>
+<meta name="description" content="Herramienta para buscar en todo el historial de Fantasy 5 Florida cuántas veces y en qué sorteos han salido tus números, pares o tercias.">
+<link rel="canonical" href="https://resultadosfantasy5florida.com/buscar.html">
+<link rel="stylesheet" href="estilos.css">
+<style>
+.tabs-estadisticas { display:flex; gap:4px; background:#fff; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.06); padding:6px; margin:10px 0 18px; flex-wrap:wrap; }
+.tab-btn-estadisticas { background:none; border:none; padding:10px 18px; font-size:1rem; font-weight:600; color:#64748b; cursor:pointer; border-radius:8px; text-decoration:none; display:inline-block; transition:background 0.15s, color 0.15s; }
+.tab-btn-estadisticas:hover { background:#eff6ff; color:#2563eb; }
+.tab-btn-estadisticas.activo { color:#fff; background:#2563eb; box-shadow:0 2px 6px rgba(37,99,235,0.35); }
+.buscar-historial-caja { background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.buscar-historial-controles { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+.buscar-historial-controles input { padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem; min-width:180px; }
+.buscar-historial-controles button { padding:9px 16px; border:none; border-radius:6px; font-weight:600; font-size:0.9rem; cursor:pointer; }
+.btn-buscar-historial { background:#2563eb; color:#fff; }
+.btn-limpiar-historial { background:#94a3b8; color:#fff; }
+.badge-numero-verde { display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px; padding:0 4px; background:#22c55e; color:#fff; font-weight:700; border-radius:6px; font-size:0.85rem; }
+.tabla-historial { width:100%; border-collapse:collapse; margin-top:12px; }
+.tabla-historial th { background:#2f6690; color:#fff; padding:10px; text-align:center; font-size:0.9rem; }
+.gpa-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #cbd5e1;color:#334155;cursor:pointer;font-size:0.9rem;font-weight:600;padding:8px 12px;border-radius:20px;}
+.gpa-chip:hover{border-color:#2563eb;color:#2563eb;}
+.gpa-chip.activo{background:#eff6ff;border-color:#2563eb;color:#1d4ed8;}
+.gpa-atraso{background:#f1f5f9;border-radius:10px;padding:1px 7px;font-size:0.78rem;color:#64748b;}
+.gpa-chip.activo .gpa-atraso{background:#dbeafe;color:#1d4ed8;}
+#gpaBtnUsar:disabled{opacity:0.5;cursor:not-allowed;}
+
+</style>
+<script>
+  (function(){var interno=false;try{var m=location.search.match(/[?&]interno=([01])(&|$)/);if(m){if(m[1]==='1'){localStorage.setItem('interno','1');}else{localStorage.removeItem('interno');}}interno=localStorage.getItem('interno')==='1';}catch(e){}if(interno){window['ga-disable-G-RG7DSNP3E9']=true;}})();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RG7DSNP3E9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RG7DSNP3E9');
+</script>
+</head>
+<body>
+<header class="header-bar">
+  <div class="header-brand">⚡ Resultados Fantasy 5 Florida</div>
+  <nav class="nav-menu" style="flex-wrap:wrap;gap:8px;justify-content:flex-end">
+    <a class="btn-glow" href="https://www.resultadoschispazohoy.com" target="_blank" rel="noopener">🎰 Chispazo México</a>
+  </nav>
+</header>
+<main class="main-container">
+  <aside class="aside-left">
+  </aside>
+  <section>
+<div class="separador-estadisticas"><span>📊 ESTADÍSTICAS DETALLADAS</span></div>
+<div class="tabs-estadisticas">
+  <a class="tab-btn-estadisticas" href="index.html">📊 Números</a>
+  <a class="tab-btn-estadisticas" href="trios.html">🧩 Tríos</a>
+  <a class="tab-btn-estadisticas activo" href="buscar.html">🔍 Busca tus números</a>
+  <a class="tab-btn-estadisticas" href="analiza-tu-numero.html">🔢 Analiza tu número</a>
+  <a class="tab-btn-estadisticas" href="comprueba.html">🎯 Comprueba tu combinación</a>
+  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas Excel</a>
+</div>
+<style>
+.ayuda-pestana { margin:0 0 16px; }
+.ayuda-pestana > summary { display:inline-flex; align-items:center; gap:6px; cursor:pointer; list-style:none; padding:8px 14px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:20px; color:#1d4ed8; font-weight:600; font-size:0.9rem; user-select:none; }
+.ayuda-pestana > summary::-webkit-details-marker { display:none; }
+.ayuda-pestana > summary::after { content:'\25BE'; font-size:0.8rem; transition:transform 0.15s; }
+.ayuda-pestana[open] > summary::after { transform:rotate(180deg); }
+.ayuda-contenido { margin-top:10px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:14px 18px; font-size:0.9rem; line-height:1.55; color:#334155; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+.ayuda-contenido ul { margin:0; padding-left:20px; }
+.ayuda-contenido li { margin:6px 0; }
+.ayuda-aviso { margin:10px 0 0; padding-top:10px; border-top:1px solid #e2e8f0; font-size:0.8rem; color:#64748b; }
+</style>
+<details class="ayuda-pestana" id="ayudaPestana" data-pestana="1">
+  <summary>💡 ¿Cómo usar esta pestaña?</summary>
+  <div class="ayuda-contenido">
+    <ul>
+      <li>Toca de 1 a 5 números del 1 al 36 y pulsa <b>Buscar en todo el historial</b>. Vuelve a tocar un número para quitarlo; con <b>Limpiar</b> empiezas de nuevo.</li>
+      <li>Verás los concursos en los que salieron juntos, del más reciente al más antiguo (hasta 500), con tus números marcados en verde.</li>
+      <li>También aparece una gráfica con cuántas veces salieron juntos en cada año.</li>
+      <li>Los botones <b>Buscar</b> de las otras pestañas te traen aquí con los números ya elegidos.</li>
+      <li>Debajo de los números puedes descargar el historial completo en Excel.</li>
+    </ul>
+  </div>
+</details>
+<script>(function(){var d=document.getElementById('ayudaPestana');if(!d)return;try{var k='ayudaVista_'+d.getAttribute('data-pestana');if(false&&!localStorage.getItem(k)){d.open=true;localStorage.setItem(k,'1');}}catch(e){}})();</script>
+<div style="margin:0 0 12px;"><h1 style="font-size:1.3rem;margin:0 0 4px;color:#1e293b;">Busca tus números en el historial de Fantasy 5 Florida</h1><p style="margin:0;color:#475569;font-size:0.93rem;line-height:1.5;">Mira en cuántos sorteos y en qué posiciones han salido tus números, pares o tríos de Fantasy 5 Florida, en todo el historial. Es información histórica, no una predicción.</p></div>
+<style>
+.cmp-sub{font-size:0.85rem;color:#64748b;margin:0 0 12px;}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;max-width:640px;margin:0 0 14px;}
+.cmp-bola{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1;max-width:52px;border-radius:50%;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;font-weight:700;font-size:0.95rem;cursor:pointer;padding:0;}
+.cmp-bola:hover{border-color:#2563eb;color:#2563eb;}
+.cmp-bola.sel{background:#0369a1;border-color:#0369a1;color:#fff;}
+.cmp-bola:disabled{opacity:0.35;cursor:not-allowed;}
+</style>
+<div class="buscar-historial-caja">
+  <p class="cmp-sub">¿En qué sorteos y posiciones han salido estos números? Toca de 1 a 5 números y busca en todo el historial.</p>
+  <div class="cmp-grid" id="buscarGrid"></div>
+  <div class="buscar-historial-controles">
+    <input type="text" id="inputBuscarNumeros" placeholder="Ej: 01, 05, 07, 15, 20" style="min-width:260px;" hidden>
+    <button type="button" class="btn-buscar-historial" onclick="POS_BUSCAR=null;buscarEnHistorial()">🔵 Buscar en todo el historial</button>
+    <button type="button" class="btn-limpiar-historial" onclick="limpiarBusquedaHistorial()">🗑️ Limpiar</button>
+  </div>
+  <div style="margin-bottom:14px; font-size:0.85rem;">📥 ¿Prefieres verlo en Excel? <a href="historial.csv" download>Descarga el historial completo aquí</a>.</div>
+  <div id="resumenBusquedaHistorial" style="margin-bottom:10px; font-weight:600;"></div>
+  <div id="graficaAparicionesBuscar" style="margin-bottom:16px;"></div>
+  <table class="tabla-historial">
+    <thead><tr><th>Concurso</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th><th>Fecha</th></tr></thead>
+    <tbody id="tablaBusquedaHistorialBody"></tbody>
+  </table>
+</div>
+  </section>
+  <aside class="aside-right">
+  </aside>
+</main>
+<div style='text-align:center; font-size:1.1rem; font-weight:bold; color:#1e293b; padding:1rem; margin-top:2rem; border-top:1px solid #e2e8f0;'>
+  ⚖️ Estadísticas como apoyo, tú decides tus números.<br>
+  <span style='font-size:0.9rem; font-weight:normal; color:#475569;'>Información sin validez oficial. Consulta siempre los resultados en la página oficial de la Lotería de Florida.</span>
+<span style="display:block; margin-top:8px; font-size:0.85rem; font-weight:normal;"><a href="acerca.html" style="color:#2563eb;">Acerca de</a> · <a href="privacidad.html" style="color:#2563eb;">Privacidad</a> · <a href="contacto.html" style="color:#2563eb;">Contacto</a></span>
+</div>
+<script>
+  function FF(f){ return f; }
+var historialCacheJSON = null;
+async function cargarHistorialJSON() {
+  if (historialCacheJSON) return historialCacheJSON;
+  try {
+    const resp = await fetch('historial.json', { cache: 'no-cache' });
+    historialCacheJSON = await resp.json();
+  } catch (e) {
+    historialCacheJSON = [];
+    console.error('No se pudo cargar historial.json', e);
+  }
+  return historialCacheJSON;
+}
+
+var POS_BUSCAR = null;
+async function buscarEnHistorial() {
+  const valor = document.getElementById('inputBuscarNumeros').value;
+  const numeros = valor.split(/[\s,]+/).map(function(n){ return parseInt(n,10); }).filter(function(n){ return !isNaN(n); });
+  const resumen = document.getElementById('resumenBusquedaHistorial');
+  const tbody = document.getElementById('tablaBusquedaHistorialBody');
+  tbody.innerHTML = '';
+  document.getElementById('graficaAparicionesBuscar').innerHTML = '';
+  if (numeros.length === 0) {
+    resumen.innerHTML = 'Escribe al menos un número.';
+    return;
+  }
+  if (numeros.length > 5) {
+    resumen.innerHTML = '⚠️ Máximo 5 números: cada sorteo solo tiene 5 (R1-R5).';
+    return;
+  }
+  resumen.innerHTML = 'Buscando...';
+  const historial = await cargarHistorialJSON();
+  const pos = (POS_BUSCAR && POS_BUSCAR.nums.join(',') === numeros.join(',')) ? POS_BUSCAR.pos : null;
+  const encontrados = historial.filter(function(s){
+    return numeros.every(function(n, i){ return (pos && pos[i] > 0) ? s.numeros[pos[i] - 1] === n : s.numeros.indexOf(n) !== -1; });
+  });
+  const badges = numeros.map(function(n){ return '<span class="badge-numero-verde">' + n + '</span>'; }).join(' ');
+  resumen.innerHTML = 'Se encontraron ' + encontrados.length + ' sorteos con: ' + badges + '';
+  if (pos) {
+    const en = document.documentElement.lang === 'en';
+    resumen.innerHTML += (en ? ' in positions ' : ' en las posiciones ') + pos.join('-') + ' · <a href="#" onclick="POS_BUSCAR=null;buscarEnHistorial();return false;">' + (en ? 'see in any position' : 'ver en cualquier posición') + '</a>';
+  }
+  const LIMITE = 500;
+  const paraMostrar = encontrados.slice().reverse().slice(0, LIMITE);
+  let filas = '';
+  paraMostrar.forEach(function(s){
+    let celdas = '';
+    s.numeros.forEach(function(n, k){
+      const marcar = pos ? numeros.some(function(m, i){ return m === n && (!(pos[i] > 0) || pos[i] - 1 === k); }) : numeros.indexOf(n) !== -1;
+      celdas += '<td>' + (marcar ? '<span class="badge-numero-verde">' + n + '</span>' : n) + '</td>';
+    });
+    filas += '<tr><td>' + s.concurso + '</td>' + celdas + '<td>' + FF(s.fecha) + '</td></tr>';
+  });
+  tbody.innerHTML = filas;
+  if (encontrados.length > LIMITE) {
+    resumen.innerHTML += '(mostrando los ' + LIMITE + ' más recientes)';
+  }
+  dibujarAparicionesPorAnio(encontrados, 'graficaAparicionesBuscar');
+}
+
+function dibujarAparicionesPorAnio(sorteos, idContenedor) {
+  const contenedor = document.getElementById(idContenedor);
+  if (!sorteos || sorteos.length === 0) { contenedor.innerHTML = ''; return; }
+  const conteoPorAnio = {};
+  sorteos.forEach(function(s){
+    const partes = (s.fecha || '').split('/');
+    const anio = partes.length === 3 ? partes[2] : 'N/D';
+    conteoPorAnio[anio] = (conteoPorAnio[anio] || 0) + 1;
+  });
+  const anios = Object.keys(conteoPorAnio).sort();
+  const valores = anios.map(function(a){ return conteoPorAnio[a]; });
+  const maxDato = Math.max.apply(null, valores.concat([1]));
+  const n = anios.length;
+  const altoSvg = 220, margenIzq = 36, margenDer = 16, margenInferior = 34, margenSuperior = 20;
+  const altoDisponible = altoSvg - margenInferior - margenSuperior;
+  const anchoBarra = 34, separacion = 22, espacio = anchoBarra + separacion;
+  const anchoSvg = margenIzq + 20 + (n > 0 ? (n - 1) * espacio : 0) + anchoBarra + margenDer + 20;
+  let ejeSvg = '<line x1="' + margenIzq + '" y1="' + margenSuperior + '" x2="' + margenIzq + '" y2="' + (margenSuperior + altoDisponible) + '" stroke="#e2e8f0"></line>';
+  let barrasSvg = '';
+  for (let i = 0; i < n; i++) {
+    const valor = valores[i];
+    const alturaBarra = maxDato > 0 ? (valor / maxDato) * altoDisponible : 0;
+    const x = margenIzq + 10 + i * espacio;
+    const y = margenSuperior + (altoDisponible - alturaBarra);
+    barrasSvg += '<rect x="' + x + '" y="' + y + '" width="' + anchoBarra + '" height="' + alturaBarra + '" rx="4" fill="#3b82f6"></rect>';
+    barrasSvg += '<text x="' + (x + anchoBarra/2) + '" y="' + (y - 6) + '" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#1e293b;">' + valor + '</text>';
+    barrasSvg += '<text x="' + (x + anchoBarra/2) + '" y="' + (altoSvg - margenInferior + 18) + '" text-anchor="middle" style="font-size:12px;fill:#475569;">' + anios[i] + '</text>';
+  }
+  contenedor.innerHTML =
+    '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">' +
+      '<div style="font-size:1rem; font-weight:700; color:#1e293b;">📊 Apariciones por año</div>' +
+      '<button type="button" class="btn-limpiar-historial" onclick="cerrarGraficaAparicionesBuscar()">✖ Cerrar</button>' +
+    '</div>' +
+    '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; overflow-x:auto;">' +
+      '<svg viewBox="0 0 ' + anchoSvg + ' ' + altoSvg + '" style="width:100%; max-width:' + anchoSvg + 'px; height:auto; display:block;">' + ejeSvg + barrasSvg + '</svg>' +
+    '</div>';
+}
+
+function cerrarGraficaAparicionesBuscar() {
+  document.getElementById('graficaAparicionesBuscar').innerHTML = '';
+}
+
+function limpiarBusquedaHistorial() {
+  POS_BUSCAR = null;
+  document.getElementById('inputBuscarNumeros').value = '';
+  bqPintar([]);
+  document.getElementById('resumenBusquedaHistorial').innerHTML = '';
+  document.getElementById('tablaBusquedaHistorialBody').innerHTML = '';
+  document.getElementById('graficaAparicionesBuscar').innerHTML = '';
+}
+var BQ_TOTAL = 36, BQ_MAX = 5;
+function bqPad(n){ return (n < 10 ? '0' : '') + n; }
+function bqLeer(){
+  var out = [];
+  document.getElementById('inputBuscarNumeros').value.split(/[\s,]+/).forEach(function(x){ var n = parseInt(x, 10); if (!isNaN(n) && n >= 1 && n <= BQ_TOTAL && out.indexOf(n) === -1) out.push(n); });
+  return out;
+}
+function bqPintar(sel){
+  var bolas = document.querySelectorAll('#buscarGrid .cmp-bola'), lleno = sel.length >= BQ_MAX;
+  for (var i = 0; i < bolas.length; i++) {
+    var esSel = sel.indexOf(i + 1) !== -1;
+    bolas[i].className = 'cmp-bola' + (esSel ? ' sel' : '');
+    bolas[i].disabled = lleno && !esSel;
+  }
+}
+function bqToggle(n){
+  var sel = bqLeer(), i = sel.indexOf(n);
+  if (i !== -1) sel.splice(i, 1); else if (sel.length < BQ_MAX) sel.push(n);
+  sel.sort(function(a, b){ return a - b; });
+  document.getElementById('inputBuscarNumeros').value = sel.map(bqPad).join(', ');
+  bqPintar(sel);
+}
+(function(){
+  var grid = document.getElementById('buscarGrid');
+  for (var n = 1; n <= BQ_TOTAL; n++) {
+    (function(n){ var b = document.createElement('button'); b.type = 'button'; b.className = 'cmp-bola'; b.textContent = bqPad(n); b.addEventListener('click', function(){ bqToggle(n); }); grid.appendChild(b); })(n);
+  }
+  document.getElementById('inputBuscarNumeros').addEventListener('input', function(){ bqPintar(bqLeer()); });
+})();
+(function () {
+  try {
+    const pendientes = localStorage.getItem('buscarHistorialNumeros');
+    if (pendientes) {
+      localStorage.removeItem('buscarHistorialNumeros');
+      const posPend = localStorage.getItem('buscarHistorialPos');
+      localStorage.removeItem('buscarHistorialPos');
+      if (posPend) { POS_BUSCAR = { nums: pendientes.split(/[\s,]+/).map(Number), pos: posPend.split(',').map(Number) }; }
+      document.getElementById('inputBuscarNumeros').value = pendientes;
+      bqPintar(bqLeer());
+      buscarEnHistorial();
+    }
+  } catch (e) { /* si localStorage falla, simplemente no se precarga */ }
+})();
+</script>
+</body>
+</html>

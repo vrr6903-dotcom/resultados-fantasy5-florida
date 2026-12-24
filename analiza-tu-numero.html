@@ -139,7 +139,7 @@
 @media(max-width:480px){#analiza .nn-tabla{font-size:0.8rem;}#analiza .nn-tabla th,#analiza .nn-tabla td{padding:7px 3px;}#analiza .nn-tabla th{white-space:normal;line-height:1.2;}#analiza .nn-bola{width:26px;height:26px;margin:0 1px;font-size:0.75rem;}#analiza .nn-n{min-width:19px;font-size:0.78rem;padding:2px 1px;}}
 </style>
   <h1 class="an-h1">Analiza tu número de Fantasy 5 Florida</h1>
-  <p class="an-intro">Toca de 1 a 5 números (del 01 al 36) para ver cuántas veces han salido, cuánto llevan sin salir y con qué otros números han salido, con los 10,665 sorteos del historial de Fantasy 5 Florida. Con un solo número ves lo mismo que en su página; con varios, los sorteos en que salieron juntos.</p>
+  <p class="an-intro">Toca de 1 a 5 números (del 01 al 36) para ver cuántas veces han salido, cuánto llevan sin salir y con qué otros números han salido, con los 10,666 sorteos del historial de Fantasy 5 Florida. Con un solo número ves lo mismo que en su página; con varios, los sorteos en que salieron juntos.</p>
   <div class="an-grid" id="anGrid" role="group" aria-label="Números del 1 al 36">
     <a class="an-n" href="numero-1.html" role="button" aria-pressed="false" data-n="1">01</a>
     <a class="an-n" href="numero-2.html" role="button" aria-pressed="false" data-n="2">02</a>
@@ -202,10 +202,10 @@ var CFG = {
   total: 36, porSorteo: 5,
   nombre: "Fantasy 5 Florida",
   loc: "es-MX", en: false,
-  datos: "analiza-datos.json?v=12604",
+  datos: "analiza-datos.json?v=12605",
   concUrl: "concurso-{0}.html",
   numUrl: "numero-{0}.html",
-  ultimas: 10, topPares: 5, tanda: 20,
+  ultimas: 10, topPares: 5, tanda: 20, todos: false,
   ad: null,
   t: {
     vacio: "Toca un número para empezar. Con uno ves su historial completo; con varios, los sorteos en que salieron juntos.",
@@ -260,6 +260,8 @@ var CFG = {
     h2SorteosAl: "Sorteos con al menos {0} de tus números",
     thAciertos: "Aciertos",
     verMas: "Ver más (mostrando {0} de {1})",
+    verTodos: "Ver todos ({0})",
+    verTodas: "Ver todas las apariciones ({0})",
     h2Acomp: "Números que más los acompañan",
     pAcomp: "Los números que más han salido en los sorteos de arriba.",
     thNumero: "Número",
@@ -283,7 +285,7 @@ var CFG = {
   var rows = [], total = 0, ultimo = 0, pagDesde = 0, porAnioTot = {};
   var listo = false, fallo = false;
   var sel = [], minAc = 0;          // minAc: 0 = deben salir todos los elegidos; t = al menos t
-  var lista = [], mostrados = 0, marcados = [];
+  var lista = [], mostrados = 0, marcados = [], uno = null;
   var elGrid = document.getElementById('anGrid');
   var elSel = document.getElementById('anSel');
   var elMinWrap = document.getElementById('anMinWrap');
@@ -472,7 +474,9 @@ var CFG = {
       var previo = j > 0 ? String(row[0] - rows[r.idx[j - 1]][0] - 1) : '—';
       f += '<tr><td>' + celdaConc(row[0]) + '</td><td>' + esc(row[6]) + '</td><td>' + numerosFila(row, S) + '</td><td>' + previo + '</td></tr>';
     }
-    h += '<h2>' + esc(tt(T.h2Ultimas, CFG.ultimas, num)) + '</h2>' + tabla([T.thConcurso, T.thFecha, T.thNumeros, T.thPrevio], f);
+    uno = { r: r, S: S, desde: desde };
+    h += '<h2>' + esc(tt(T.h2Ultimas, CFG.ultimas, num)) + '</h2><div id="anTablaUno">' + tabla([T.thConcurso, T.thFecha, T.thNumeros, T.thPrevio], f) + '</div>';
+    if (CFG.todos && desde > 0) h += '<p class="an-ver"><button type="button" class="nn-btn" id="anTodasUno">' + esc(tt(T.verTodas, fmt(r.idx.length))) + '</button></p>';
     h += anuncio();
     // pares con este numero
     var ac = acompanantes(S, r);
@@ -528,7 +532,7 @@ var CFG = {
     if (t < k) cab.push(T.thAciertos);
     h += '<h2>' + esc(t === k ? T.h2Sorteos : tt(T.h2SorteosAl, t)) + '</h2>';
     h += '<div id="anTablaSorteos">' + tabla(cab, '') + '</div>';
-    h += '<p class="an-ver"><button type="button" class="nn-btn" id="anMas"></button></p>';
+    h += '<p class="an-ver"><button type="button" class="nn-btn" id="anMas"></button>' + (CFG.todos ? ' <button type="button" class="nn-btn" id="anTodos"></button>' : '') + '</p>';
     h += anuncio();
     // numeros que mas acompanan (se calculan aqui, pero se pintan al final: orden = sorteos juntos, matriz por posicion, anios, acompanantes)
     var ac = acompanantes(S, r);
@@ -552,12 +556,12 @@ var CFG = {
     elRes.innerHTML = h;
     masSorteos();
   }
-  function masSorteos() {
+  function masSorteos(todos) {
     var cuerpo = document.querySelector('#anTablaSorteos tbody');
     var btn = document.getElementById('anMas');
     if (!cuerpo || !btn) return;
     var k = sel.length, t = (minAc > 0 && minAc < k) ? minAc : k;
-    var fin = Math.min(lista.length, mostrados + CFG.tanda), f = '';
+    var fin = todos ? lista.length : Math.min(lista.length, mostrados + CFG.tanda), f = '';
     for (var i = mostrados; i < fin; i++) {
       var row = rows[lista[i]], h = 0;
       for (var j = 1; j <= 5; j++) if (marcados.indexOf(row[j]) !== -1) h++;
@@ -566,7 +570,24 @@ var CFG = {
     cuerpo.insertAdjacentHTML('beforeend', f);
     mostrados = fin;
     if (mostrados >= lista.length) { btn.parentNode.style.display = 'none'; }
-    else { btn.parentNode.style.display = ''; btn.textContent = tt(T.verMas, mostrados, fmt(lista.length)); }
+    else {
+      btn.parentNode.style.display = ''; btn.textContent = tt(T.verMas, mostrados, fmt(lista.length));
+      var bt = document.getElementById('anTodos');
+      if (bt) bt.textContent = tt(T.verTodos, fmt(lista.length));
+    }
+  }
+  // un solo numero: el resto de sus apariciones (las mas antiguas que las ultimas de la tabla)
+  function todasUno() {
+    var cuerpo = document.querySelector('#anTablaUno tbody'), btn = document.getElementById('anTodasUno');
+    if (!cuerpo || !uno) return;
+    var f = '';
+    for (var j = uno.desde - 1; j >= 0; j--) {
+      var row = rows[uno.r.idx[j]];
+      var previo = j > 0 ? String(row[0] - rows[uno.r.idx[j - 1]][0] - 1) : '—';
+      f += '<tr><td>' + celdaConc(row[0]) + '</td><td>' + esc(row[6]) + '</td><td>' + numerosFila(row, uno.S) + '</td><td>' + previo + '</td></tr>';
+    }
+    cuerpo.insertAdjacentHTML('beforeend', f);
+    if (btn) btn.parentNode.style.display = 'none';
   }
   // ---------------------------------------------------------------- seleccion, pantalla y URL
   function avisar(msg) {
@@ -642,6 +663,8 @@ var CFG = {
   elMin.addEventListener('change', function () { minAc = parseInt(elMin.value, 10) || 0; pintar(); });
   elRes.addEventListener('click', function (e) {
     if (e.target && e.target.id === 'anMas') masSorteos();
+    if (e.target && e.target.id === 'anTodos') masSorteos(true);
+    if (e.target && e.target.id === 'anTodasUno') todasUno();
   });
   // ---------------------------------------------------------------- datos
   leerUrl();
